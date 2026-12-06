@@ -766,7 +766,7 @@ bool QRhiMetal::isTextureFormatSupported(QRhiTexture::Format format, QRhiTexture
     }
 
     if (!supportsFamilyMac2)
-        if (format >= QRhiTexture::BC1 && format <= QRhiTexture::BC7)
+        if ((format >= QRhiTexture::BC1 && format <= QRhiTexture::BC7) || format == QRhiTexture::BC6H_SF16)
             return false;
 
     return true;
@@ -3586,6 +3586,8 @@ static inline MTLPixelFormat toMetalTextureFormat(QRhiTexture::Format format, QR
         return MTLPixelFormatInvalid;
     case QRhiTexture::BC6H:
         return MTLPixelFormatBC6H_RGBUfloat;
+    case QRhiTexture::BC6H_SF16:
+        return MTLPixelFormatBC6H_RGBFloat;
     case QRhiTexture::BC7:
         return srgb ? MTLPixelFormatBC7_RGBAUnorm_sRGB : MTLPixelFormatBC7_RGBAUnorm;
 #else
@@ -3595,6 +3597,7 @@ static inline MTLPixelFormat toMetalTextureFormat(QRhiTexture::Format format, QR
     case QRhiTexture::BC4:
     case QRhiTexture::BC5:
     case QRhiTexture::BC6H:
+    case QRhiTexture::BC6H_SF16:
     case QRhiTexture::BC7:
         qWarning("QRhiMetal: BCx compression not supported on this platform");
         return MTLPixelFormatInvalid;

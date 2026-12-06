@@ -4542,6 +4542,9 @@ bool QRhiRenderBuffer::createFrom(NativeRenderBuffer src)
     \value ASTC_12x10
     \value ASTC_12x12
 
+    \value BC6H_SF16 BC6H's signed half floats (\c BC6H's are unsigned): Direct3D 11 and 12, Metal (macOS),
+    Vulkan. Not supported with OpenGL, as \c BC6H.
+
     \value [since 6.9] R8UI One component, unsigned 8-bit. (8 bits total)
     \value [since 6.9] R32UI One component, unsigned 32-bit. (32 bits total)
     \value [since 6.9] RG32UI Two components, unsigned 32-bit. (64 bits total)
@@ -8441,7 +8444,8 @@ bool QRhiImplementation::isCompressedFormat(QRhiTexture::Format format) const
 {
     return (format >= QRhiTexture::BC1 && format <= QRhiTexture::BC7)
             || (format >= QRhiTexture::ETC2_RGB8 && format <= QRhiTexture::ETC2_RGBA8)
-            || (format >= QRhiTexture::ASTC_4x4 && format <= QRhiTexture::ASTC_12x12);
+            || (format >= QRhiTexture::ASTC_4x4 && format <= QRhiTexture::ASTC_12x12)
+            || format == QRhiTexture::BC6H_SF16;
 }
 
 void QRhiImplementation::compressedFormatInfo(QRhiTexture::Format format, const QSize &size,
@@ -8469,6 +8473,7 @@ void QRhiImplementation::compressedFormatInfo(QRhiTexture::Format format, const 
         blockSize = 16;
         break;
     case QRhiTexture::BC6H:
+    case QRhiTexture::BC6H_SF16:
         blockSize = 16;
         break;
     case QRhiTexture::BC7:

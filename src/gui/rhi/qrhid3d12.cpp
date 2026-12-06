@@ -4107,6 +4107,8 @@ static inline DXGI_FORMAT toD3DTextureFormat(QRhiTexture::Format format, QRhiTex
         return DXGI_FORMAT_BC5_UNORM;
     case QRhiTexture::BC6H:
         return DXGI_FORMAT_BC6H_UF16;
+    case QRhiTexture::BC6H_SF16:
+        return DXGI_FORMAT_BC6H_SF16;
     case QRhiTexture::BC7:
         return srgb ? DXGI_FORMAT_BC7_UNORM_SRGB : DXGI_FORMAT_BC7_UNORM;
 

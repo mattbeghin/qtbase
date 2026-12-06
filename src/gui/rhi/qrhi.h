@@ -973,7 +973,9 @@ public:
         ASTC_10x8,
         ASTC_10x10,
         ASTC_12x10,
-        ASTC_12x12
+        ASTC_12x12,
+
+        BC6H_SF16 // MadMapper: BC6H's signed half floats, last: the values before it unchanged
     };
 
     struct NativeTexture {

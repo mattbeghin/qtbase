@@ -1290,6 +1290,8 @@ static inline VkFormat toVkTextureFormat(QRhiTexture::Format format, QRhiTexture
         return VK_FORMAT_BC5_UNORM_BLOCK;
     case QRhiTexture::BC6H:
         return VK_FORMAT_BC6H_UFLOAT_BLOCK;
+    case QRhiTexture::BC6H_SF16:
+        return VK_FORMAT_BC6H_SFLOAT_BLOCK;
     case QRhiTexture::BC7:
         return srgb ? VK_FORMAT_BC7_SRGB_BLOCK : VK_FORMAT_BC7_UNORM_BLOCK;
 
@@ -5143,7 +5145,7 @@ bool QRhiVulkan::isTextureFormatSupported(QRhiTexture::Format format, QRhiTextur
     // Note that with some SDKs the validation layer gives an odd warning about
     // BC not being supported, even when our check here succeeds. Not much we
     // can do about that.
-    if (format >= QRhiTexture::BC1 && format <= QRhiTexture::BC7) {
+    if ((format >= QRhiTexture::BC1 && format <= QRhiTexture::BC7) || format == QRhiTexture::BC6H_SF16) {
         if (!physDevFeatures.textureCompressionBC)
             return false;
     }
